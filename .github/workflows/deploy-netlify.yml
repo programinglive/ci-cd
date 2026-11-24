@@ -55,10 +55,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Node
+        # Self-hosted bw-tools persists ~/.npm locally; avoid remote GitHub cache uploads (APAC egress).
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node-version }}
-          cache: npm
 
       - name: Install
         shell: bash

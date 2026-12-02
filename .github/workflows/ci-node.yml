@@ -57,7 +57,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-node-${{ github.workflow }}-${{ github.ref }}
+  # Include the Node version: a caller may invoke this workflow once per matrix
+  # leg for the same ref, and a shared group would cancel the other legs.
+  group: ci-node-${{ github.workflow }}-${{ github.ref }}-${{ inputs.node-version }}
   cancel-in-progress: true
 
 jobs:
